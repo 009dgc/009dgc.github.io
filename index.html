@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice for Peace 🕊️</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  #loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  
+  #loader-wrapper.fade-out {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .loader-core {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .glow-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    animation: spin linear infinite;
+  }
+
+  .ring1 {
+    width: 100%;
+    height: 100%;
+    border-top-color: #4a90e2; /* Blue */
+    border-bottom-color: #4a90e2;
+    animation-duration: 2s;
+    box-shadow: 0 0 20px rgba(74, 144, 226, 0.4);
+  }
+
+  .ring2 {
+    width: 75%;
+    height: 75%;
+    border-left-color: #50c878; /* Green */
+    border-right-color: #50c878;
+    animation-duration: 1.5s;
+    animation-direction: reverse;
+    box-shadow: 0 0 15px rgba(80, 200, 120, 0.3);
+  }
+
+  .ring3 {
+    width: 50%;
+    height: 50%;
+    border-top-color: #26a69a; /* Teal */
+    animation-duration: 3s;
+    box-shadow: 0 0 10px rgba(38, 166, 154, 0.5);
+  }
+
+  .loader-icon {
+    font-size: 2.5rem;
+    animation: pulse 2s ease-in-out infinite;
+    z-index: 2;
+  }
+
+  .loader-text {
+    color: #e2e8f0;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loader-text span {
+    animation: blink 1.4s infinite both;
+    font-size: 1.5rem;
+    line-height: 0;
+    margin: 0 1px;
+  }
+  
+  .loader-text span:nth-child(1) { animation-delay: 0s; }
+  .loader-text span:nth-child(2) { animation-delay: 0.2s; }
+  .loader-text span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(0.9); opacity: 0.8; filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); }
+    50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 15px rgba(255,255,255,0.8)); }
+  }
+
+  @keyframes blink {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader-wrapper">
+  <div class="loader-core">
+    <div class="glow-ring ring1"></div>
+    <div class="glow-ring ring2"></div>
+    <div class="glow-ring ring3"></div>
+    <div class="loader-icon">🕊️</div>
+  </div>
+  <div class="loader-text">Establishing Peace Network<span>.</span><span>.</span><span>.</span></div>
+</div>
+
+<header id="navbar">
+ <nav>
+ <a href="#home" class="logo">🕊️ Voice for <span>Peace</span></a>
+ <ul class="nav-links" id="navLinks">
+ <li><a href="#home">Home</a></li>
+ <li><a href="#peace">What is Peace?</a></li>
+  <li><a href="#creative">Personalities</a></li>
+ <li><a href="#action">Take Action</a></li>
+ <li><a href="#quiz-section">Quiz</a></li>
+ <li><a href="#contact">Join Us</a></li>
+ </ul>
+ <div class="hamburger" id="hamburger">
+ <span></span><span></span><span></span>
+ </div>
+ </nav>
+</header>
+
+<section id="home">
+ <div class="stars" id="stars"></div>
+ <div class="dove-float">🕊️</div>
+ <div class="dove-float">🕊️</div>
+ <div class="dove-float">🕊️</div>
+ <div class="hero-content">
+ <div class="hero-badge">Build bridges, not barriers</div>
+ <h1>Your Voice Can<br><span class="highlight">Change the World</span></h1>
+ <p>Peace begins with you. Every act of kindness, every word of understanding, and every smile you share makes our world a little more beautiful. Let's build it together. 🌍</p><br>
+ <div class="hero-btns">
+ <a href="#pledge" class="btn btn-primary"><i class="fas fa-hand-holding-heart"></i> Take the Pledge</a>
+ <a href="#peace" class="btn btn-outline"><i class="fas fa-book-open"></i> Learn More</a>
+ </div>
+ </div>
+ <div class="scroll-down">
+  <a href="#peace" style="color: white;">
+ <span>SCROLL TO EXPLORE</span><br>
+ <i class="fas fa-chevron-down"></i>
+ </a>
+ </div>
+</section>
+
+<section class="section" id="peace">
+ <div class="container">
+ <div class="peace-grid">
+ <div class="reveal">
+ <span class="section-tag">📖 Understanding Peace</span>
+ <h2 class="section-title">What is Peace?</h2>
+ <div class="divider"></div>
+ <p class="section-sub" style="margin-bottom:1rem;">Peace is more than the absence of war. It's the presence of kindness, fairness, and respect — at home, in school, and all around the world.</p>
+ <p style="color:#666;font-size:.95rem;line-height:1.8;margin-bottom:1.5rem;">When you help a classmate, stand up for someone being bullied, or listen without judging — you are <strong style="color:var(--blue)">making peace</strong>. It starts with small moments and grows into something incredible.</p>
+ <blockquote style="border-left:4px solid var(--green);padding-left:1.2rem;font-style:italic;color:var(--teal);font-size:1.05rem;font-weight:700;">
+ "If you want peace in the world, start with your own heart." 🕊️
+ </blockquote>
+ </div>
+ <div class="peace-visual reveal">
+ <div class="peace-card">
+ <div class="icon">🏠</div>
+ <h4>At Home</h4>
+ <p>Sharing chores, listening to family, resolving arguments calmly.</p>
+ </div>
+ <div class="peace-card">
+ <div class="icon">🏫</div>
+ <h4>At School</h4>
+ <p>Including everyone, stopping bullying, celebrating differences.</p>
+ </div>
+ <div class="peace-card">
+ <div class="icon">👫</div>
+ <h4>With Friends</h4>
+ <p>Forgiving mistakes, being honest, supporting each other's dreams.</p>
+ </div>
+ <div class="peace-card">
+ <div class="icon">🌍</div>
+ <h4>In the World</h4>
+ <p>Respecting all cultures, protecting the environment, helping those in need.</p>
+ </div>
+ <div class="peace-card wide" style="background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;">
+ <div class="icon">💡</div>
+ <h4 style="color:#fff;">Did You Know?</h4>
+ <p style="color:rgba(255,255,255,.85);">The International Day of Peace is celebrated every year on <strong>September 21st</strong> — a global day of ceasefire and non-violence.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="section" id="creative">
+ <div class="container">
+ <div class="center-text reveal">
+ <span class="section-tag">Thoughts</span>
+ <h2 class="section-title">Words of Wisdom</h2>
+ <div class="divider"></div>
+ <p class="section-sub">Thoughts of famous personalities on peace</p>
+ </div>
+ <br>
+
+ <div class="tab-content poem-grid active" id="tab-poems">
+ <div class="poem-card">
+ <div class="quote-mark">"</div>
+ <div class="poem-text">
+If we want to reach real peace in this world,<br>
+we must begin with children.<br>
+Teach them love, understanding, and unity,<br>
+and they will grow into individuals who <br>
+carry peace forward for generations.<br><br>
+ </div>
+ <div class="poet">— Mahatma Gandhi</div>
+ <div class="poem-grade">Freedom Fighter, 1869-1948, India</div>
+ </div>
+ <div class="poem-card">
+ <div class="quote-mark">"</div>
+ <div class="poem-text">
+ Peace is not merely a <br>
+ distant goal that we seek,<br>
+ but a means by which we arrive <br>
+ at that goal<br><br>
+ </div>
+ <div class="poet">— Martin Luther King Jr. </div>
+ <div class="poem-grade">Religious leader, activist, 1929 – 1968, USA</div>
+ </div>
+ <div class="poem-card">
+ <div class="quote-mark">"</div>
+ <div class="poem-text">
+The world does not need grand actions to create peace. <br>
+It needs small acts done with great love. <br>
+Every time we help someone,<br>
+listen with patience,<br>
+or show compassion, we are contributing to a more peaceful world.  <br>
+ </div>
+ <div class="poet">— Mother Teresa</div>
+ <div class="poem-grade">Saint, 1910-1997, Albania / India</div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+ </div>
+</section>
+<section class="section" id="action">
+ <div class="container">
+ <div class="center-text reveal">
+ <span class="section-tag">💪 Make a Difference</span>
+ <h2 class="section-title">Take Action for Peace</h2>
+ <div class="divider"></div>
+ <p class="section-sub">Small actions make a BIG difference. Here are ways you can start spreading peace today!</p>
+ </div>
+ <br>
+ <div class="action-grid reveal">
+ <div class="action-card">
+ <div class="a-icon">💌</div>
+ <h4>Kindness Notes</h4>
+ <p>Write secret kind notes to 3 relatives or friends this week. Watch the ripple effect!</p>
+ </div>
+ <div class="action-card">
+ <div class="a-icon">🌿</div>
+ <h4>Olive Branch Challenge</h4>
+ <p>Forgive someone today. Reach out to someone you've been avoiding with kindness.</p>
+ </div>
+ <div class="action-card">
+ <div class="a-icon">🌍</div>
+ <h4>Culture Exchange Day</h4>
+ <p>Share a tradition, food, or story from your culture with a friend.</p>
+ </div>
+ <div class="action-card">
+ <div class="a-icon">🎨</div>
+ <h4>Peace Art Project</h4>
+ <p>Create a drawing, poem, or video about peace and share it with friends and family</p>
+ </div>
+ <div class="action-card">
+ <div class="a-icon">🛡️</div>
+ <h4>Stand Against Bullying</h4>
+ <p>If you see someone being treated unfairly, speak up.</p>
+ </div>
+ <div class="action-card">
+ <div class="a-icon">📖</div>
+ <h4>Read to Understand</h4>
+ <p>Read a book about a culture different from yours. Share what you learned!</p>
+ </div>
+  <div class="action-card">
+ <div class="a-icon">☮️</div>
+ <h4>The Peace Code</h4>
+ <p>Draw or design your own peace symbol and explain what it means to you.</p>
+ </div>
+  <div class="action-card">
+ <div class="a-icon">🕊️</div>
+ <h4>Flight of Peace</h4>
+ <p>Create an origami dove and gift it to someone.</p>
+ </div>
+ </div>
+ <div class="pledge-wrap reveal" id="pledge">
+ <div class="pledge-title">✍️ Take the Peace Pledge</div>
+ <p class="pledge-sub">Join thousands of students around the world by making a personal commitment to peace.</p>
+ <form id="pledgeForm">
+ <div class="form-row">
+ <div class="form-group">
+ <label>Your First Name *</label>
+ <input type="text" placeholder="e.g. Alex" required id="pledgeName">
+ </div>
+ </div>
+ <div class="form-group">
+ <label>Your Country 🌍</label>
+ <input type="text" placeholder="e.g. United States" id="pledgeCountry">
+ </div>
+ <div class="form-group">
+ <label>My Peace Pledge *</label>
+ <textarea rows="3" placeholder="I pledge to... (e.g. be kind to everyone, speak up against bullying, celebrate differences)" required id="pledgeText"></textarea>
+ </div>
+ <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;">
+ <i class="fas fa-dove"></i> I Take This Pledge! 🕊️
+ </button>
+ </form>
+ <div class="pledge-counter">
+ <span class="big-num" id="pledgeNum">128</span>
+ <p>🌍 Students worldwide have taken the pledge</p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<section class="section" id="quiz-section">
+ <div class="container">
+ <div class="center-text reveal">
+ <span class="section-tag">🧠 Peace Quiz</span>
+ <h2 class="section-title">Test Your Peace Knowledge!</h2>
+ <div class="divider"></div>
+ <p class="section-sub">Answer 5 fun questions and find out how much you know about peace, kindness, and unity around the world!</p>
+ </div>
+ <br>
+ <div class="quiz-wrap reveal">
+ <div class="quiz-progress-bar"><div class="quiz-fill" id="quizFill" style="width:0%"></div></div>
+ <div id="quizQuestions">
+ <div class="quiz-q active" data-q="0">
+ <h3>🌍 Q1: The International Day of Peace is celebrated on which date every year?</h3>
+ <div class="quiz-options">
+ <button class="quiz-opt" data-correct="false"><span>📅</span> January 1st</button>
+ <button class="quiz-opt" data-correct="true"><span>📅</span> September 21st</button>
+ <button class="quiz-opt" data-correct="false"><span>📅</span> October 24th</button>
+ <button class="quiz-opt" data-correct="false"><span>📅</span> July 4th</button>
+ </div>
+ </div>
+ <div class="quiz-q" data-q="1">
+ <h3>🕊️ Q2: Which symbol is most widely recognized as a symbol of peace?</h3>
+ <div class="quiz-options">
+ <button class="quiz-opt" data-correct="false"><span>🔴</span> Red Rose</button>
+ <button class="quiz-opt" data-correct="false"><span>⚡</span> Lightning Bolt</button>
+ <button class="quiz-opt" data-correct="true"><span>🕊️</span> White Dove with Olive Branch</button>
+ <button class="quiz-opt" data-correct="false"><span>⭐</span> Five-Pointed Star</button>
+ </div>
+ </div>
+ <div class="quiz-q" data-q="2">
+ <h3>💡 Q3: Which of the following is the BEST way to resolve a conflict at school?</h3>
+ <div class="quiz-options">
+ <button class="quiz-opt" data-correct="false"><span>😤</span> Ignore the person and never speak again</button>
+ <button class="quiz-opt" data-correct="true"><span>💬</span> Talk calmly, listen to each other, and find a solution together</button>
+ <button class="quiz-opt" data-correct="false"><span>📣</span> Complain loudly to everyone you know</button>
+ <button class="quiz-opt" data-correct="false"><span>😠</span> Win the argument at all costs</button>
+ </div>
+ </div>
+ <div class="quiz-q" data-q="3">
+ <h3>🤝 Q4: Which world leader famously said "An eye for an eye makes the whole world blind"?</h3>
+ <div class="quiz-options">
+ <button class="quiz-opt" data-correct="false"><span>👤</span> Nelson Mandela</button>
+ <button class="quiz-opt" data-correct="false"><span>👤</span> Martin Luther King Jr.</button>
+ <button class="quiz-opt" data-correct="true"><span>👤</span> Mahatma Gandhi</button>
+ <button class="quiz-opt" data-correct="false"><span>👤</span> Malala Yousafzai</button>
+ </div>
+ </div>
+ <div class="quiz-q" data-q="4">
+ <h3>🌱 Q5: What does "empathy" mean in the context of building peace?</h3>
+ <div class="quiz-options">
+ <button class="quiz-opt" data-correct="false"><span>🤔</span> Feeling sorry for yourself</button>
+ <button class="quiz-opt" data-correct="false"><span>😑</span> Agreeing with everything someone says</button>
+ <button class="quiz-opt" data-correct="true"><span>💗</span> Understanding and sharing the feelings of others</button>
+ <button class="quiz-opt" data-correct="false"><span>🏆</span> Being the most popular person in class</button>
+ </div>
+ </div>
+ </div>
+ <div class="quiz-result" id="quizResult">
+ <div class="quiz-score-circle" id="quizScoreCircle">5/5</div>
+ <h3 id="quizResultTitle" style="font-size:1.5rem;color:var(--dark);margin-bottom:.8rem;">Outstanding Peace Champion! 🏆</h3>
+ <p class="quiz-msg" id="quizResultMsg">You really know your stuff about peace and kindness! Share your knowledge and inspire others around you.</p>
+ <button class="btn btn-primary" onclick="resetQuiz()" style="margin-top:2rem;"><i class="fas fa-redo"></i> Try Again</button>
+ </div>
+ <div class="quiz-nav" id="quizNav">
+ <span class="quiz-counter" id="quizCounter">Question 1 of 5</span>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="section" id="contact">
+ <div class="container">
+ <div class="reveal">
+ <span class="section-tag">💌 Get Involved</span>
+ <h2 class="section-title">Join the Movement</h2>
+ <div class="divider"></div>
+ <p class="section-sub">Whether you're a teenager or an adult — there's a place for you in the Voice for Peace community.</p>
+ </div>
+ <br>
+ <div class="contact-grid reveal">
+ <div class="contact-info">
+ <h3>Connect With Us 🌟</h3>
+ <div class="contact-item">
+ <div class="ci-icon"><i class="fas fa-dove"></i></div>
+ <div>
+ <h4>Bring it to Your community</h4>
+ <p>Ask your school or community to start a Peace Club.</p>
+ </div>
+ </div>
+ <div class="contact-item">
+ <div class="ci-icon"><i class="fas fa-globe"></i></div>
+ <div>
+ <h4>Join the Global Network</h4>
+ <p>Connect with peace-builders from all over the world.</p>
+ </div>
+ </div>
+ <div class="contact-item">
+ <div class="ci-icon"><i class="fas fa-users"></i></div>
+ <div>
+ <h4>Make world a better place</h4>
+ <p>Work with communities and make the world more peaceful and full of harmony.</p>
+ </div>
+ </div>
+ </div>
+ <div class="contact-form">
+ <form id="contactForm">
+ <div class="form-row">
+ <div class="form-group">
+ <label>Your Name *</label>
+ <input type="text" placeholder="Full name" required>
+ </div>
+ <div class="form-group">
+ <label>I Am A/An... *</label>
+ <select required>
+ <option value="" style="color: black;">Select</option>
+ <option style="color: black;">Teenager</option>
+ <option style="color: black;">Adult</option>
+ </select>
+ </div>
+ </div>
+ <div class="form-group">
+ <label>Email Address *</label>
+ <input type="email" placeholder="your@email.com" required>
+ </div>
+ <div class="form-group">
+ <label>Your Message or Question *</label>
+ <textarea rows="4" placeholder="Tell us how you'd like to get involved, or ask us anything!" required></textarea>
+ </div>
+ <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;background:linear-gradient(135deg,#50c878,#26a69a);">
+ <i class="fas fa-paper-plane"></i> Send My Message 🕊️
+ </button>
+ </form>
+ </div>
+ </div>
+ </div>
+</section>
+<footer>
+ <div class="footer-logo">🕊️ Voice for Peace</div>
+ <p class="footer-tagline">Empowering young voices to build a kinder, more peaceful world.</p>
+</footer>
+
+<button id="back-top" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--green)"></i> <span id="toastMsg"></span></div>
+<script>
+// Loader Removal Logic
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader-wrapper');
+    loader.classList.add('fade-out');
+    setTimeout(() => {
+      loader.style.display = 'none';
+    }, 800);
+  }, 1800); // Loader displays for 1.8 seconds
+});
+
+(function(){
+ const c = document.getElementById('stars');
+ for(let i=0;i<80;i++){
+ const s = document.createElement('div');
+ s.className='star';
+ const sz = Math.random()*3+1;
+ s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s`;
+ c.appendChild(s);
+ }
+})();
+
+const ham = document.getElementById('hamburger');
+const nav = document.getElementById('navLinks');
+ham.addEventListener('click',()=>{
+ ham.classList.toggle('open');
+ nav.classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+ a.addEventListener('click',()=>{ ham.classList.remove('open'); nav.classList.remove('open'); });
+});
+
+const bt = document.getElementById('back-top');
+window.addEventListener('scroll',()=>{
+ bt.classList.toggle('show', window.scrollY > 400);
+});
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+function showToast(msg){
+ const t=document.getElementById('toast');
+ document.getElementById('toastMsg').textContent=msg;
+ t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function animateCount(el, target){
+ let current=0;
+ const step = Math.ceil(target/80);
+ const timer = setInterval(()=>{
+ current = Math.min(current+step, target);
+ el.textContent = current.toLocaleString();
+ if(current>=target) clearInterval(timer);
+ },20);
+}
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+ if(e.isIntersecting){
+ document.querySelectorAll('.num[data-target]').forEach(el=>{
+ animateCount(el, parseInt(el.dataset.target));
+ el.removeAttribute('data-target');
+ });
+ observer.disconnect();
+ }
+ });
+},{threshold:0.3});
+const sb = document.querySelector('.stats-bar');
+if(sb) observer.observe(sb);
+
+const revealObs = new IntersectionObserver(entries=>{
+ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+let quizScore = 0;
+let currentQ = 0;
+const totalQ = 5;
+const messages = [
+ ["Outstanding Peace Champion! 🏆","You really know your stuff about peace and kindness! You're a true ambassador for a better world."],
+ ["Amazing Peace Expert! 🌟","Fantastic job! Just one question tripped you up — you clearly care deeply about peace."],
+ ["Great Peace Learner! 🌱","Good effort! You have a strong foundation. Keep reading and exploring to become a peace expert."],
+ ["Peace Explorer! 🔍","You're learning the journey of peace. Explore our website more and try the quiz again!"],
+ ["Just Getting Started! 💪","Don't be discouraged! Peace is a journey. Keep exploring and learning — you'll get there!"]
+];
+
+document.querySelectorAll('.quiz-opt').forEach(btn=>{
+ btn.addEventListener('click', function(){
+ const allOpts = this.closest('.quiz-options').querySelectorAll('.quiz-opt');
+ allOpts.forEach(b=>b.disabled=true);
+ const correct = this.dataset.correct === 'true';
+ this.classList.add(correct ? 'correct' : 'wrong');
+ if(!correct){
+ allOpts.forEach(b=>{ if(b.dataset.correct==='true') b.classList.add('correct'); });
+ } else {
+ quizScore++;
+ }
+ setTimeout(()=>{
+ currentQ++;
+ const pct = (currentQ/totalQ)*100;
+ document.getElementById('quizFill').style.width = pct+'%';
+ if(currentQ < totalQ){
+ document.querySelectorAll('.quiz-q').forEach(q=>q.classList.remove('active'));
+ document.querySelector(`.quiz-q[data-q="${currentQ}"]`).classList.add('active');
+ document.getElementById('quizCounter').textContent = `Question ${currentQ+1} of ${totalQ}`;
+ } else {
+ showResult();
+ }
+ }, 1100);
+ });
+});
+
+function showResult(){
+ document.getElementById('quizQuestions').style.display='none';
+ document.getElementById('quizNav').style.display='none';
+ const r = document.getElementById('quizResult');
+ r.style.display='block';
+ document.getElementById('quizScoreCircle').textContent = `${quizScore}/${totalQ}`;
+ const idx = quizScore===5?0:quizScore>=4?1:quizScore>=3?2:quizScore>=2?3:4;
+ document.getElementById('quizResultTitle').textContent = messages[idx][0];
+ document.getElementById('quizResultMsg').textContent = messages[idx][1];
+}
+
+function resetQuiz(){
+ quizScore=0; currentQ=0;
+ document.getElementById('quizFill').style.width='0%';
+ document.getElementById('quizResult').style.display='none';
+ document.getElementById('quizQuestions').style.display='block';
+ document.getElementById('quizNav').style.display='flex';
+ document.querySelectorAll('.quiz-q').forEach(q=>q.classList.remove('active'));
+ document.querySelector('.quiz-q[data-q="0"]').classList.add('active');
+ document.getElementById('quizCounter').textContent='Question 1 of 5';
+ document.querySelectorAll('.quiz-opt').forEach(b=>{ b.disabled=false; b.classList.remove('correct','wrong'); });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+ btn.addEventListener('click',function(){
+ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+ this.classList.add('active');
+ document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+ });
+});
+
+let pledgeCount = 128;
+const pledgeForm = document.getElementById('pledgeForm');
+if (pledgeForm) {
+  pledgeForm.addEventListener('submit',function(e){
+   e.preventDefault();
+   pledgeCount++;
+   document.getElementById('pledgeNum').textContent = pledgeCount.toLocaleString();
+   showToast('🕊️ Thank you '+document.getElementById('pledgeName').value+'! Your pledge has been added!');
+   this.reset();
+   // animate counter
+   document.getElementById('pledgeNum').style.transform='scale(1.3)';
+   setTimeout(()=>document.getElementById('pledgeNum').style.transform='scale(1)',300);
+  });
+}
+
+const creativeForm = document.getElementById('creativeForm');
+if (creativeForm) {
+  creativeForm.addEventListener('submit',function(e){
+   e.preventDefault();
+   showToast('✨ Your creation has been submitted for review! Thank you!');
+   this.reset();
+  });
+}
+
+document.getElementById('contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ showToast('💌 Message sent! We\'ll get back to you within 48 hours.');
+ this.reset();
+});
+
+const sections = document.querySelectorAll('section[id], .stats-bar');
+const navObs = new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+ if(e.isIntersecting){
+ document.querySelectorAll('.nav-links a').forEach(a=>{
+ a.style.color = a.getAttribute('href')==='#'+e.target.id ? 'var(--blue)' : '';
+ });
+ }
+ });
+},{threshold:0.4});
+sections.forEach(s=>navObs.observe(s));
+</script>
+</body>
+</html>
